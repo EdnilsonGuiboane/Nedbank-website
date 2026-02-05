@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 // Import carousel images
@@ -13,81 +13,71 @@ import slide5 from '@/assets/hero/slide-5.jpg';
 interface HeroSlide {
   id: number;
   image: string;
-  badge: string;
-  headline: string;
-  highlightedText: string;
-  subtitle: string;
-  cta: string;
+  objectPosition: string;
+  mobileObjectPosition: string;
 }
 
 const heroSlides: HeroSlide[] = [
   {
     id: 1,
     image: slide1,
-    badge: 'Conta Básica ou Simplificada',
-    headline: 'Menos burocracias,',
-    highlightedText: 'mais tempo para o que realmente importa',
-    subtitle: 'Uma conta que facilita o acesso aos serviços bancários, sem depósito inicial e ao alcance de todos.',
-    cta: 'Saber mais',
+    objectPosition: 'center 30%',
+    mobileObjectPosition: 'center 25%',
   },
   {
     id: 2,
     image: slide2,
-    badge: 'Inovação Digital',
-    headline: 'Inovamos para que invista',
-    highlightedText: 'o seu tempo no que realmente importa',
-    subtitle: 'Investimos em soluções tecnológicas que simplificam o seu dia-a-dia e melhoram a sua experiência.',
-    cta: 'Explorar',
+    objectPosition: 'center center',
+    mobileObjectPosition: 'center 40%',
   },
   {
     id: 3,
     image: slide3,
-    badge: 'Compromisso',
-    headline: 'Obrigado por',
-    highlightedText: 'nos inspirar',
-    subtitle: 'Inovamos por si, pela sua liberdade e qualidade de vida.',
-    cta: 'Conhecer',
+    objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
   },
   {
     id: 4,
     image: slide4,
-    badge: 'Reconhecimento Internacional',
-    headline: 'Um prémio para todos os Clientes',
-    highlightedText: 'que confiam na nossa capacidade de inovar',
-    subtitle: 'Fomos distinguidos como o Banco mais inovador de África pela Global Finance.',
-    cta: 'Ver mais',
+    objectPosition: 'center 40%',
+    mobileObjectPosition: 'center 35%',
   },
   {
     id: 5,
     image: slide5,
-    badge: 'Leasing Automóvel e Equipamento',
-    headline: 'Explore o mundo',
-    highlightedText: 'sem medos',
-    subtitle: 'Dedique o seu tempo ao que realmente importa.',
-    cta: 'Saber mais',
+    objectPosition: 'center center',
+    mobileObjectPosition: 'center center',
   },
 ];
 
-const SLIDE_DURATION = 7000; // 7 seconds per slide
+const SLIDE_DURATION = 7000;
 
 export function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end start'],
   });
 
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%']);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.03]);
+
+  // Check for mobile viewport
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Auto-advance slides
   useEffect(() => {
-    if (isHovered) return;
+    if (isPaused) return;
 
     const interval = setInterval(() => {
       setProgress((prev) => {
@@ -100,7 +90,7 @@ export function Hero() {
     }, 50);
 
     return () => clearInterval(interval);
-  }, [isHovered]);
+  }, [isPaused]);
 
   const goToSlide = useCallback((index: number) => {
     setCurrentSlide(index);
@@ -117,218 +107,171 @@ export function Hero() {
     setProgress(0);
   }, []);
 
+  const togglePause = useCallback(() => {
+    setIsPaused((prev) => !prev);
+  }, []);
+
   const currentSlideData = heroSlides[currentSlide];
 
   return (
-    <section
-      ref={containerRef}
-      className="relative h-screen min-h-[700px] overflow-hidden"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      {/* Background Image Carousel with Cinematic Zoom */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0, scale: 1.1 }}
-          animate={{ opacity: 1, scale: 1.05 }}
-          exit={{ opacity: 0, scale: 1 }}
-          transition={{ duration: 1.5, ease: [0.25, 0.1, 0.25, 1] }}
-          className="absolute inset-0"
-          style={{ y, scale }}
-        >
-          <motion.img
-            src={currentSlideData.image}
-            alt={currentSlideData.headline}
-            className="w-full h-full object-cover"
-            initial={{ scale: 1 }}
-            animate={{ scale: 1.08 }}
-            transition={{ duration: SLIDE_DURATION / 1000, ease: 'linear' }}
-          />
-        </motion.div>
-      </AnimatePresence>
-
-      {/* Gradient Overlay */}
-      <div 
-        className="absolute inset-0 z-10"
-        style={{
-          background: `linear-gradient(135deg, 
-            hsla(153, 100%, 26%, 0.85) 0%, 
-            hsla(153, 100%, 20%, 0.75) 40%, 
-            hsla(153, 100%, 15%, 0.6) 100%)`,
-        }}
-      />
-
-      {/* Additional cinematic vignette */}
-      <div 
-        className="absolute inset-0 z-10"
-        style={{
-          background: 'radial-gradient(ellipse at center, transparent 0%, hsla(0, 0%, 0%, 0.3) 100%)',
-        }}
-      />
-
-      {/* Content Container */}
-      <motion.div 
-        style={{ opacity }}
-        className="relative z-20 h-full flex flex-col justify-center section-padding"
+    <>
+      {/* Hero Carousel Section */}
+      <section
+        ref={containerRef}
+        className="relative h-screen min-h-[600px] overflow-hidden"
       >
-        <div className="container-wide">
-          <div className="max-w-3xl">
-            {/* Animated Badge */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`badge-${currentSlide}`}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 20 }}
-                transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
-                className="inline-flex items-center gap-2 mb-6"
-              >
-                <span className="w-0 h-0 border-t-[6px] border-t-transparent border-l-[10px] border-l-primary-foreground border-b-[6px] border-b-transparent" />
-                <span className="text-sm font-medium tracking-wide text-primary-foreground/90 uppercase">
-                  {currentSlideData.badge}
-                </span>
-              </motion.div>
-            </AnimatePresence>
+        {/* Background Image Carousel */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: [0.25, 0.1, 0.25, 1] }}
+            className="absolute inset-0"
+            style={{ y, scale }}
+          >
+            <motion.img
+              src={currentSlideData.image}
+              alt=""
+              className="w-full h-full object-cover"
+              style={{
+                objectPosition: isMobile 
+                  ? currentSlideData.mobileObjectPosition 
+                  : currentSlideData.objectPosition,
+              }}
+              initial={{ scale: 1 }}
+              animate={{ scale: isMobile ? 1.02 : 1.04 }}
+              transition={{ duration: SLIDE_DURATION / 1000, ease: 'linear' }}
+            />
+          </motion.div>
+        </AnimatePresence>
 
-            {/* Animated Headline */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`headline-${currentSlide}`}
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -40 }}
-                transition={{ duration: 0.8, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
-              >
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-primary-foreground leading-[1.1] tracking-tight mb-4">
-                  {currentSlideData.headline}
-                  <br />
-                  <span className="text-primary-foreground/80">
-                    {currentSlideData.highlightedText}
-                  </span>
-                </h1>
-              </motion.div>
-            </AnimatePresence>
+        {/* Subtle Edge Gradients for Controls Contrast - Very minimal */}
+        <div 
+          className="absolute inset-x-0 bottom-0 h-24 z-10 pointer-events-none"
+          style={{
+            background: 'linear-gradient(to top, hsla(0, 0%, 0%, 0.15) 0%, transparent 100%)',
+          }}
+        />
 
-            {/* Animated Subtitle */}
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={`subtitle-${currentSlide}`}
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -30 }}
-                transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.2 }}
-                className="text-lg sm:text-xl text-primary-foreground/80 max-w-xl mb-10 leading-relaxed"
-              >
-                {currentSlideData.subtitle}
-              </motion.p>
-            </AnimatePresence>
-
-            {/* CTA Button with Micro-interaction */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`cta-${currentSlide}`}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
-              >
-                <Button 
-                  variant="hero" 
-                  size="xl" 
-                  className="group relative overflow-hidden"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    {currentSlideData.cta}
-                    <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                  <motion.span
-                    className="absolute inset-0 bg-primary-foreground/10"
-                    initial={{ x: '-100%' }}
-                    whileHover={{ x: '100%' }}
-                    transition={{ duration: 0.5, ease: 'easeInOut' }}
-                  />
-                </Button>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Slide Navigation Arrows */}
-      <div className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-30">
+        {/* Navigation Arrows - Minimal & Glassy */}
         <motion.button
           onClick={prevSlide}
-          whileHover={{ scale: 1.1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.4 }}
+          whileHover={{ opacity: 1, scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="w-12 h-12 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 flex items-center justify-center text-primary-foreground/80 hover:bg-primary-foreground/20 hover:text-primary-foreground transition-all duration-300"
+          className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors duration-300"
           aria-label="Slide anterior"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5" />
         </motion.button>
-      </div>
 
-      <div className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-30">
         <motion.button
           onClick={nextSlide}
-          whileHover={{ scale: 1.1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.4 }}
+          whileHover={{ opacity: 1, scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="w-12 h-12 rounded-full bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/20 flex items-center justify-center text-primary-foreground/80 hover:bg-primary-foreground/20 hover:text-primary-foreground transition-all duration-300"
+          className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white transition-colors duration-300"
           aria-label="Próximo slide"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5" />
         </motion.button>
-      </div>
 
-      {/* Progress Indicators */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex items-center gap-3">
-        {heroSlides.map((slide, index) => (
-          <button
-            key={slide.id}
-            onClick={() => goToSlide(index)}
-            className="group relative h-1 rounded-full overflow-hidden transition-all duration-300"
-            style={{ width: index === currentSlide ? '48px' : '24px' }}
-            aria-label={`Ir para slide ${index + 1}`}
+        {/* Bottom Controls: Progress + Pause */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-4">
+          {/* Progress Indicators - Thin & Minimal */}
+          <div className="flex items-center gap-2">
+            {heroSlides.map((slide, index) => (
+              <button
+                key={slide.id}
+                onClick={() => goToSlide(index)}
+                className="group relative h-[3px] rounded-full overflow-hidden transition-all duration-300"
+                style={{ width: index === currentSlide ? '32px' : '16px' }}
+                aria-label={`Ir para slide ${index + 1}`}
+              >
+                <span className="absolute inset-0 bg-white/30 rounded-full" />
+                
+                {index === currentSlide && (
+                  <motion.span
+                    className="absolute inset-0 bg-white rounded-full origin-left"
+                    style={{ scaleX: progress / 100 }}
+                    transition={{ duration: 0.05 }}
+                  />
+                )}
+                
+                {index < currentSlide && (
+                  <span className="absolute inset-0 bg-white rounded-full" />
+                )}
+              </button>
+            ))}
+          </div>
+
+          {/* Pause/Play Button */}
+          <motion.button
+            onClick={togglePause}
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
+            className="w-7 h-7 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-colors duration-300"
+            aria-label={isPaused ? 'Reproduzir' : 'Pausar'}
           >
-            {/* Background */}
-            <span className="absolute inset-0 bg-primary-foreground/30 rounded-full" />
-            
-            {/* Progress fill */}
-            {index === currentSlide && (
-              <motion.span
-                className="absolute inset-0 bg-primary-foreground rounded-full origin-left"
-                style={{ scaleX: progress / 100 }}
-                transition={{ duration: 0.05 }}
-              />
+            {isPaused ? (
+              <Play className="w-3 h-3 ml-0.5" />
+            ) : (
+              <Pause className="w-3 h-3" />
             )}
-            
-            {/* Completed slides */}
-            {index < currentSlide && (
-              <span className="absolute inset-0 bg-primary-foreground rounded-full" />
-            )}
-          </button>
-        ))}
-      </div>
+          </motion.button>
+        </div>
 
-      {/* Scroll Indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 2 }}
-        className="absolute bottom-24 left-1/2 -translate-x-1/2 z-30"
-      >
+        {/* Scroll Indicator - Very Subtle */}
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-          className="w-6 h-10 rounded-full border-2 border-primary-foreground/30 flex justify-center pt-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.5 }}
+          transition={{ delay: 2 }}
+          className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20"
         >
           <motion.div
-            animate={{ opacity: [0.5, 1, 0.5], y: [0, 6, 0] }}
+            animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-1 h-2 rounded-full bg-primary-foreground/50"
-          />
+            className="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5"
+          >
+            <motion.div
+              animate={{ opacity: [0.4, 0.8, 0.4], y: [0, 4, 0] }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-0.5 h-1.5 rounded-full bg-white/50"
+            />
+          </motion.div>
         </motion.div>
-      </motion.div>
-    </section>
+      </section>
+
+      {/* Action Bar - Below Hero */}
+      <section className="relative bg-background border-b border-border/50">
+        <div className="container-wide section-padding py-5">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p className="text-muted-foreground text-sm sm:text-base text-center sm:text-left">
+              Descubra as soluções financeiras que simplificam o seu dia-a-dia
+            </p>
+            <div className="flex items-center gap-3">
+              <Button 
+                variant="institutional" 
+                size="lg"
+                className="group"
+              >
+                Abrir Conta
+                <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+              </Button>
+              <Button 
+                variant="institutionalOutline" 
+                size="lg"
+              >
+                Fale Connosco
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
