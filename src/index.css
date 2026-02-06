@@ -42,8 +42,12 @@
 
     --radius: 0.5rem;
 
+    /* Header Brand Tokens – Nedbank official green #00834D = hsl(153,100%,26%) */
+    --header-bg: 153 100% 26%;
+    --header-bg-scrolled: 153 100% 21%;
+
     /* Custom Design Tokens */
-    --gradient-hero: linear-gradient(135deg, hsl(152, 100%, 26%) 0%, hsl(152, 100%, 18%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(153, 100%, 26%) 0%, hsl(153, 100%, 18%) 100%);
     --gradient-card: linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(150, 20%, 98%) 100%);
     --gradient-dark: linear-gradient(135deg, hsl(210, 20%, 12%) 0%, hsl(210, 25%, 8%) 100%);
     
