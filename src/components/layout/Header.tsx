@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown, Phone, Globe } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -6,39 +7,39 @@ import { Button } from '@/components/ui/button';
 const navItems = [
   {
     label: 'Particulares',
-    href: '#particulares',
+    href: '/particulares',
     submenu: [
-      { label: 'Contas', href: '#contas' },
-      { label: 'Poupanças', href: '#poupancas' },
-      { label: 'Cartões', href: '#cartoes' },
-      { label: 'Crédito', href: '#credito' },
-      { label: 'Serviços', href: '#servicos' },
+      { label: 'Contas', href: '/particulares' },
+      { label: 'Poupanças', href: '/particulares' },
+      { label: 'Cartões', href: '/particulares' },
+      { label: 'Crédito', href: '/particulares' },
+      { label: 'Serviços', href: '/particulares' },
     ],
   },
   {
     label: 'Empresas',
-    href: '#empresas',
+    href: '/empresas',
     submenu: [
-      { label: 'Contas', href: '#contas-empresas' },
-      { label: 'Investimentos', href: '#investimentos' },
-      { label: 'Gestão Tesouraria', href: '#tesouraria' },
-      { label: 'Crédito', href: '#credito-empresas' },
-      { label: 'Internacional', href: '#internacional' },
+      { label: 'Contas', href: '/empresas' },
+      { label: 'Investimentos', href: '/empresas' },
+      { label: 'Gestão Tesouraria', href: '/empresas' },
+      { label: 'Crédito', href: '/empresas' },
+      { label: 'Internacional', href: '/empresas' },
     ],
   },
   {
     label: 'Nedbank Moçambique',
-    href: '#about',
+    href: '/sobre',
     submenu: [
-      { label: 'Sobre Nós', href: '#sobre' },
-      { label: 'Sala de Imprensa', href: '#imprensa' },
-      { label: 'Recrutamento', href: '#recrutamento' },
-      { label: 'Relatórios', href: '#relatorios' },
+      { label: 'Sobre Nós', href: '/sobre' },
+      { label: 'Sala de Imprensa', href: '/sobre' },
+      { label: 'Recrutamento', href: '/sobre' },
+      { label: 'Relatórios', href: '/sobre' },
     ],
   },
   {
     label: 'Apoio ao Cliente',
-    href: '#apoio',
+    href: '/contactos',
   },
 ];
 
@@ -70,24 +71,15 @@ export function Header() {
         <div className="container-wide">
           <div className={`flex items-center justify-between transition-all duration-500 ${isScrolled ? 'h-16' : 'h-20'}`}>
             {/* Logo */}
-            <motion.a
-              href="#"
-              className="flex items-center gap-3"
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-            >
+            <Link to="/" className="flex items-center gap-3">
               <div className="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
                 <span className="text-white font-bold text-xl">N</span>
               </div>
               <div className="hidden sm:block">
-                <span className="font-bold text-lg tracking-tight text-white">
-                  Nedbank
-                </span>
-                <span className="block text-xs text-white/80">
-                  Moçambique
-                </span>
+                <span className="font-bold text-lg tracking-tight text-white">Nedbank</span>
+                <span className="block text-xs text-white/80">Moçambique</span>
               </div>
-            </motion.a>
+            </Link>
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex items-center gap-1">
@@ -98,8 +90,8 @@ export function Header() {
                   onMouseEnter={() => setActiveSubmenu(item.label)}
                   onMouseLeave={() => setActiveSubmenu(null)}
                 >
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.href}
                     className="px-4 py-2 text-sm font-medium flex items-center gap-1 rounded-lg transition-all duration-300 text-white/90 hover:text-white hover:bg-white/10"
                   >
                     {item.label}
@@ -110,9 +102,8 @@ export function Header() {
                         }`}
                       />
                     )}
-                  </a>
+                  </Link>
 
-                  {/* Submenu */}
                   <AnimatePresence>
                     {item.submenu && activeSubmenu === item.label && (
                       <motion.div
@@ -123,16 +114,19 @@ export function Header() {
                         className="absolute top-full left-0 mt-1 w-56 bg-background rounded-xl shadow-xl border border-border overflow-hidden"
                       >
                         {item.submenu.map((subItem, index) => (
-                          <motion.a
+                          <motion.div
                             key={subItem.label}
-                            href={subItem.href}
                             initial={{ opacity: 0, x: -10 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            className="block px-4 py-3 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
                           >
-                            {subItem.label}
-                          </motion.a>
+                            <Link
+                              to={subItem.href}
+                              className="block px-4 py-3 text-sm text-foreground hover:bg-muted hover:text-primary transition-colors"
+                            >
+                              {subItem.label}
+                            </Link>
+                          </motion.div>
                         ))}
                       </motion.div>
                     )}
@@ -141,15 +135,13 @@ export function Header() {
               ))}
             </nav>
 
-            {/* Right Side Actions */}
+            {/* Right Side */}
             <div className="flex items-center gap-3">
-              {/* Language Toggle */}
               <button className="hidden md:flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-white/90 hover:text-white hover:bg-white/10">
                 <Globe className="w-4 h-4" />
                 <span>PT</span>
               </button>
 
-              {/* Contact */}
               <a
                 href="tel:800488400"
                 className="hidden md:flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-white/90 hover:text-white hover:bg-white/10"
@@ -158,7 +150,6 @@ export function Header() {
                 <span>800 488 400</span>
               </a>
 
-              {/* CTA Button */}
               <Button
                 size="sm"
                 className="hidden sm:inline-flex bg-white text-primary font-semibold hover:bg-white/90 border-0"
@@ -166,10 +157,10 @@ export function Header() {
                 Nedbank Online
               </Button>
 
-              {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                 className="lg:hidden p-2 rounded-lg transition-colors text-white hover:bg-white/10"
+                aria-label="Menu"
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
@@ -197,22 +188,24 @@ export function Header() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
                   >
-                    <a
-                      href={item.href}
+                    <Link
+                      to={item.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className="block py-2 text-lg font-medium text-foreground"
                     >
                       {item.label}
-                    </a>
+                    </Link>
                     {item.submenu && (
                       <div className="pl-4 mt-2 space-y-2">
                         {item.submenu.map((subItem) => (
-                          <a
+                          <Link
                             key={subItem.label}
-                            href={subItem.href}
+                            to={subItem.href}
+                            onClick={() => setIsMobileMenuOpen(false)}
                             className="block py-1 text-sm text-muted-foreground hover:text-primary"
                           >
                             {subItem.label}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     )}

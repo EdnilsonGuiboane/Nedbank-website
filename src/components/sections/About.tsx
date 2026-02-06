@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Quote, Award, Users, Building2, Globe } from 'lucide-react';
@@ -15,9 +16,8 @@ export function About() {
 
   return (
     <section ref={containerRef} className="py-24 lg:py-32 bg-gradient-dark text-primary-foreground relative overflow-hidden">
-      {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
-        <div 
+        <div
           className="absolute inset-0"
           style={{
             backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0)`,
@@ -29,7 +29,6 @@ export function About() {
       <div className="section-padding relative">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Content */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -60,21 +59,20 @@ export function About() {
               </div>
 
               <p className="text-primary-foreground/70 leading-relaxed mb-8">
-                O Nedbank Moçambique faz parte do Nedbank Group, um dos maiores grupos financeiros de África. 
-                Com uma presença consolidada em Moçambique, oferecemos soluções bancárias de classe mundial 
+                O Nedbank Moçambique faz parte do Nedbank Group, um dos maiores grupos financeiros de África.
+                Com uma presença consolidada em Moçambique, oferecemos soluções bancárias de classe mundial
                 adaptadas às necessidades locais.
               </p>
 
-              <a
-                href="#"
+              <Link
+                to="/sobre"
                 className="inline-flex items-center gap-2 text-primary-foreground font-medium hover:gap-3 transition-all"
               >
                 Conhecer a nossa história
                 <span className="text-xl">→</span>
-              </a>
+              </Link>
             </motion.div>
 
-            {/* Stats Grid */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}

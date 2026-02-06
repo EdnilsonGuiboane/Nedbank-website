@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { Phone, Mail, MapPin, Clock, MessageCircle } from 'lucide-react';
@@ -10,6 +11,7 @@ const contactMethods = [
     value: '800 488 400',
     description: 'Chamada gratuita de qualquer rede',
     href: 'tel:800488400',
+    isExternal: true,
   },
   {
     icon: Phone,
@@ -17,20 +19,23 @@ const contactMethods = [
     value: '21 488 488',
     description: 'Custo de chamada local',
     href: 'tel:21488488',
+    isExternal: true,
   },
   {
     icon: MessageCircle,
     title: 'Nedbank Call Me',
     value: 'Solicitar chamada',
     description: 'Nós ligamos para si gratuitamente',
-    href: '#callme',
+    href: '/contactos',
+    isExternal: false,
   },
   {
     icon: MapPin,
     title: 'Rede de Balcões',
     value: '30+ Localizações',
     description: 'Encontre o balcão mais próximo',
-    href: '#balcoes',
+    href: '/contactos',
+    isExternal: false,
   },
 ];
 
@@ -42,7 +47,6 @@ export function Contact() {
     <section ref={containerRef} className="py-24 lg:py-32 bg-muted/50 relative">
       <div className="section-padding">
         <div className="container-wide">
-          {/* Section Header */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -61,25 +65,34 @@ export function Contact() {
             </p>
           </motion.div>
 
-          {/* Contact Methods Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            {contactMethods.map((method, index) => (
-              <motion.a
-                key={method.title}
-                href={method.href}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-6 bg-background rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group"
-              >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
-                  <method.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
+            {contactMethods.map((method, index) => {
+              const content = (
+                <div className="p-6 bg-background rounded-2xl border border-border shadow-card hover:shadow-card-hover hover:border-primary/30 transition-all duration-300 group h-full">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
+                    <method.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-1">{method.title}</p>
+                  <p className="text-xl font-semibold text-foreground mb-2">{method.value}</p>
+                  <p className="text-sm text-muted-foreground">{method.description}</p>
                 </div>
-                <p className="text-sm text-muted-foreground mb-1">{method.title}</p>
-                <p className="text-xl font-semibold text-foreground mb-2">{method.value}</p>
-                <p className="text-sm text-muted-foreground">{method.description}</p>
-              </motion.a>
-            ))}
+              );
+
+              return (
+                <motion.div
+                  key={method.title}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  {method.isExternal ? (
+                    <a href={method.href}>{content}</a>
+                  ) : (
+                    <Link to={method.href}>{content}</Link>
+                  )}
+                </motion.div>
+              );
+            })}
           </div>
 
           {/* CTA Banner */}
@@ -89,7 +102,6 @@ export function Contact() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="relative overflow-hidden rounded-3xl bg-gradient-hero p-8 md:p-12 lg:p-16"
           >
-            {/* Background decoration */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-primary-foreground/10 rounded-full blur-3xl" />
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary-foreground/5 rounded-full blur-2xl" />
 
@@ -102,12 +114,12 @@ export function Contact() {
                   Abra a sua conta online em minutos ou visite um dos nossos balcões para um atendimento personalizado.
                 </p>
                 <div className="flex flex-wrap gap-4">
-                  <Button variant="hero" size="lg">
-                    Abrir Conta Online
-                  </Button>
-                  <Button variant="heroOutline" size="lg">
-                    Encontrar Balcão
-                  </Button>
+                  <Link to="/contactos">
+                    <Button variant="hero" size="lg">Abrir Conta Online</Button>
+                  </Link>
+                  <Link to="/contactos">
+                    <Button variant="heroOutline" size="lg">Encontrar Balcão</Button>
+                  </Link>
                 </div>
               </div>
               <div className="hidden md:flex justify-end">
