@@ -60,15 +60,16 @@ export function Header() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? 'bg-background/95 backdrop-blur-xl shadow-lg border-b border-border'
-          : 'bg-transparent'
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
+      style={{
+        backgroundColor: isScrolled ? 'rgba(0, 107, 63, 0.98)' : 'rgba(0, 131, 77, 0.92)',
+        backdropFilter: 'blur(12px)',
+        boxShadow: isScrolled ? '0 4px 20px rgba(0, 0, 0, 0.15)' : '0 2px 10px rgba(0, 0, 0, 0.1)',
+      }}
     >
       <div className="section-padding">
         <div className="container-wide">
-          <div className="flex items-center justify-between h-20">
+          <div className={`flex items-center justify-between transition-all duration-500 ${isScrolled ? 'h-16' : 'h-20'}`}>
             {/* Logo */}
             <motion.a
               href="#"
@@ -76,14 +77,14 @@ export function Header() {
               whileHover={{ scale: 1.02 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xl">N</span>
+              <div className="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
+                <span className="text-white font-bold text-xl">N</span>
               </div>
               <div className="hidden sm:block">
-                <span className={`font-bold text-lg tracking-tight ${isScrolled ? 'text-foreground' : 'text-primary-foreground'}`}>
+                <span className="font-bold text-lg tracking-tight text-white">
                   Nedbank
                 </span>
-                <span className={`block text-xs ${isScrolled ? 'text-muted-foreground' : 'text-primary-foreground/80'}`}>
+                <span className="block text-xs text-white/80">
                   Moçambique
                 </span>
               </div>
@@ -100,11 +101,7 @@ export function Header() {
                 >
                   <a
                     href={item.href}
-                    className={`px-4 py-2 text-sm font-medium flex items-center gap-1 rounded-lg transition-all duration-300 ${
-                      isScrolled
-                        ? 'text-foreground hover:bg-muted'
-                        : 'text-primary-foreground/90 hover:text-primary-foreground hover:bg-primary-foreground/10'
-                    }`}
+                    className="px-4 py-2 text-sm font-medium flex items-center gap-1 rounded-lg transition-all duration-300 text-white/90 hover:text-white hover:bg-white/10"
                   >
                     {item.label}
                     {item.submenu && (
@@ -148,13 +145,7 @@ export function Header() {
             {/* Right Side Actions */}
             <div className="flex items-center gap-3">
               {/* Language Toggle */}
-              <button
-                className={`hidden md:flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  isScrolled
-                    ? 'text-foreground hover:bg-muted'
-                    : 'text-primary-foreground/90 hover:text-primary-foreground'
-                }`}
-              >
+              <button className="hidden md:flex items-center gap-1 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-white/90 hover:text-white hover:bg-white/10">
                 <Globe className="w-4 h-4" />
                 <span>PT</span>
               </button>
@@ -162,11 +153,7 @@ export function Header() {
               {/* Contact */}
               <a
                 href="tel:800488400"
-                className={`hidden md:flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
-                  isScrolled
-                    ? 'text-foreground hover:bg-muted'
-                    : 'text-primary-foreground/90 hover:text-primary-foreground'
-                }`}
+                className="hidden md:flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-white/90 hover:text-white hover:bg-white/10"
               >
                 <Phone className="w-4 h-4" />
                 <span>800 488 400</span>
@@ -174,9 +161,8 @@ export function Header() {
 
               {/* CTA Button */}
               <Button
-                variant={isScrolled ? 'institutional' : 'hero'}
                 size="sm"
-                className="hidden sm:inline-flex"
+                className="hidden sm:inline-flex bg-white text-primary font-semibold hover:bg-white/90 border-0"
               >
                 Nedbank Online
               </Button>
@@ -184,9 +170,7 @@ export function Header() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className={`lg:hidden p-2 rounded-lg transition-colors ${
-                  isScrolled ? 'text-foreground' : 'text-primary-foreground'
-                }`}
+                className="lg:hidden p-2 rounded-lg transition-colors text-white hover:bg-white/10"
               >
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
