@@ -60,12 +60,11 @@ export function Header() {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1] }}
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-500"
-      style={{
-        backgroundColor: isScrolled ? 'rgba(0, 107, 63, 0.98)' : 'rgba(0, 131, 77, 0.92)',
-        backdropFilter: 'blur(12px)',
-        boxShadow: isScrolled ? '0 4px 20px rgba(0, 0, 0, 0.15)' : '0 2px 10px rgba(0, 0, 0, 0.1)',
-      }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out backdrop-blur-md ${
+        isScrolled
+          ? 'bg-[hsl(var(--header-bg-scrolled)/0.98)] shadow-[0_4px_20px_rgba(0,0,0,0.15)]'
+          : 'bg-[hsl(var(--header-bg)/0.92)] shadow-[0_2px_10px_rgba(0,0,0,0.08)]'
+      }`}
     >
       <div className="section-padding">
         <div className="container-wide">
