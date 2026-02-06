@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { TrendingUp, RefreshCw, Clock } from 'lucide-react';
@@ -38,23 +39,20 @@ export function ExchangeRates() {
                   </h2>
                   <p className="text-muted-foreground flex items-center gap-2">
                     <Clock className="w-4 h-4" />
-                    Atualizado em tempo real
+                    Valores indicativos
                   </p>
                 </div>
-                <button className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors">
+                <Link to="/cambios" className="p-2 rounded-lg bg-muted hover:bg-muted/80 transition-colors" aria-label="Ver mais câmbios">
                   <RefreshCw className="w-5 h-5 text-muted-foreground" />
-                </button>
+                </Link>
               </div>
 
               <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-card">
-                {/* Table Header */}
                 <div className="grid grid-cols-4 gap-4 px-6 py-4 bg-muted/50 text-sm font-medium text-muted-foreground">
                   <div className="col-span-2">Moeda</div>
                   <div className="text-right">Compra</div>
                   <div className="text-right">Venda</div>
                 </div>
-
-                {/* Table Body */}
                 {rates.map((rate, index) => (
                   <motion.div
                     key={rate.currency}
@@ -81,6 +79,12 @@ export function ExchangeRates() {
                   </motion.div>
                 ))}
               </div>
+
+              <div className="mt-4 text-center">
+                <Link to="/cambios" className="text-sm font-medium text-primary hover:underline">
+                  Ver todas as taxas →
+                </Link>
+              </div>
             </motion.div>
 
             {/* Reference Rates */}
@@ -90,12 +94,8 @@ export function ExchangeRates() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="mb-8">
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
-                  Taxas de Referência
-                </h2>
-                <p className="text-muted-foreground">
-                  Taxas vigentes para o mês corrente
-                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-2">Taxas de Referência</h2>
+                <p className="text-muted-foreground">Taxas vigentes para o mês corrente</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -118,7 +118,7 @@ export function ExchangeRates() {
                 ))}
               </div>
 
-              {/* Quick Links */}
+              {/* Simuladores */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -131,13 +131,13 @@ export function ExchangeRates() {
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {['Crédito Pessoal', 'Habitação', 'Leasing'].map((item) => (
-                    <a
+                    <Link
                       key={item}
-                      href="#"
+                      to="/particulares"
                       className="px-4 py-2 rounded-lg bg-primary-foreground/10 hover:bg-primary-foreground/20 text-sm font-medium transition-colors"
                     >
                       {item}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </motion.div>
