@@ -13,7 +13,8 @@ const navItems = [
       { label: 'Poupanças', href: '/particulares' },
       { label: 'Cartões', href: '/particulares' },
       { label: 'Crédito', href: '/particulares' },
-      { label: 'Serviços', href: '/particulares' },
+      { label: 'Leasing', href: '/leasing' },
+      { label: 'Serviços Digitais', href: '/digital' },
     ],
   },
   {
@@ -26,6 +27,10 @@ const navItems = [
       { label: 'Crédito', href: '/empresas' },
       { label: 'Internacional', href: '/empresas' },
     ],
+  },
+  {
+    label: 'Câmbios',
+    href: '/cambios',
   },
   {
     label: 'Nedbank Moçambique',

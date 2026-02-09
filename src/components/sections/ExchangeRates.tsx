@@ -130,13 +130,17 @@ export function ExchangeRates() {
                   Calcule as condições do seu crédito pessoal, habitação ou leasing.
                 </p>
                 <div className="flex flex-wrap gap-2">
-                  {['Crédito Pessoal', 'Habitação', 'Leasing'].map((item) => (
+                  {[
+                    { label: 'Crédito Pessoal', href: '/particulares' },
+                    { label: 'Habitação', href: '/particulares' },
+                    { label: 'Leasing', href: '/leasing' },
+                  ].map((item) => (
                     <Link
-                      key={item}
-                      to="/particulares"
+                      key={item.label}
+                      to={item.href}
                       className="px-4 py-2 rounded-lg bg-primary-foreground/10 hover:bg-primary-foreground/20 text-sm font-medium transition-colors"
                     >
-                      {item}
+                      {item.label}
                     </Link>
                   ))}
                 </div>

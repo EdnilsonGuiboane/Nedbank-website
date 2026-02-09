@@ -8,6 +8,9 @@ import {
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/sections/PageHero';
 import { Button } from '@/components/ui/button';
+import { CampaignBanner } from '@/components/sections/CampaignBanner';
+import appInspirarImg from '@/assets/campaigns/app-inspirar.jpg';
+import inovacaoImg from '@/assets/campaigns/inovacao.jpg';
 
 const features = [
   {
@@ -51,6 +54,18 @@ export default function DigitalBanking() {
         description="Gerencie as suas finanças a qualquer hora, em qualquer lugar, com as soluções digitais do Nedbank Moçambique."
       />
 
+      {/* App Campaign */}
+      <section className="py-8 lg:py-12 bg-background">
+        <div className="section-padding">
+          <div className="container-wide">
+            <CampaignBanner
+              image={appInspirarImg}
+              alt="Obrigado por nos inspirar - Inovamos por si, pela sua liberdade e qualidade de vida"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Features */}
       <section ref={ref} className="py-16 lg:py-24 bg-background">
         <div className="section-padding">
@@ -72,6 +87,18 @@ export default function DigitalBanking() {
                 </motion.div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Innovation Campaign */}
+      <section className="py-8 lg:py-12 bg-muted/50">
+        <div className="section-padding">
+          <div className="container-wide">
+            <CampaignBanner
+              image={inovacaoImg}
+              alt="Inovamos para que invista o seu tempo no que realmente importa"
+            />
           </div>
         </div>
       </section>

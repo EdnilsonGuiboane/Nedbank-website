@@ -3,6 +3,8 @@ import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
 import { ArrowRight, User, Building } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import contaBasicaImg from '@/assets/campaigns/conta-basica.jpg';
+import inovacaoImg from '@/assets/campaigns/inovacao.jpg';
 
 const segments = [
   {
@@ -14,7 +16,7 @@ const segments = [
     features: ['Conta Básica', 'Crédito Pessoal', 'Crédito Habitação', 'Leasing Mobiliário', 'Cartões Visa'],
     cta: 'Explorar Particulares',
     href: '/particulares',
-    image: 'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&h=400&fit=crop',
+    image: contaBasicaImg,
   },
   {
     id: 'empresas',
@@ -25,7 +27,7 @@ const segments = [
     features: ['Contas Empresariais', 'Investimentos', 'Gestão Tesouraria', 'Crédito Empresarial', 'Internacional'],
     cta: 'Explorar Empresas',
     href: '/empresas',
-    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop',
+    image: inovacaoImg,
   },
 ];
 
@@ -102,12 +104,9 @@ export function Segments() {
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
-                    <img src={segment.image} alt={segment.title} className="w-full h-full object-cover" loading="lazy" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent" />
+                  <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                    <img src={segment.image} alt={segment.title} className="w-full h-auto object-contain" loading="lazy" />
                   </div>
-                  <div className="absolute -bottom-4 -right-4 w-32 h-32 rounded-2xl bg-primary/10 -z-10" />
-                  <div className="absolute -top-4 -left-4 w-24 h-24 rounded-2xl bg-primary/5 -z-10" />
                 </motion.div>
               </motion.div>
             ))}
