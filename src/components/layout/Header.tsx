@@ -77,13 +77,22 @@ export function Header() {
           <div className={`flex items-center justify-between transition-all duration-500 ${isScrolled ? 'h-16' : 'h-20'}`}>
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20">
-                <span className="text-white font-bold text-xl">N</span>
+
+              <div className="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-lg flex items-center justify-center border border-white/20 p-1">
+                <img
+                  src="/NEDBANK_N_Symbol_RGB.png"
+                  alt="Nedbank Moçambique"
+                  className="w-full h-full object-contain"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
+
               <div className="hidden sm:block">
                 <span className="font-bold text-lg tracking-tight text-white">Nedbank</span>
                 <span className="block text-xs text-white/80">Moçambique</span>
               </div>
+
             </Link>
 
             {/* Desktop Navigation */}

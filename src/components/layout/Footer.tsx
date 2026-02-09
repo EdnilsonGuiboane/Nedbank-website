@@ -63,14 +63,20 @@ export function Footer() {
             {/* Logo & Description */}
             <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-8 lg:mb-0">
               <Link to="/" className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-                  <span className="text-primary-foreground font-bold text-xl">N</span>
-                </div>
-                <div>
-                  <span className="font-bold text-lg">Nedbank</span>
-                  <span className="block text-xs text-background/60">Moçambique</span>
-                </div>
-              </Link>
+                  <img
+                    src="/NEDBANK_N_Symbol_RGB.png"
+                    alt="Nedbank Moçambique"
+                    className="h-11 w-auto object-contain"
+                    loading="eager"
+                    decoding="async"
+                  />
+
+                  <div>
+                    <span className="font-bold text-lg">Nedbank</span>
+                    <span className="block text-xs text-background/60">Moçambique</span>
+                  </div>
+
+                </Link>
               <p className="text-background/70 text-sm leading-relaxed mb-6">
                 Outra forma de ver o dinheiro. Soluções bancárias de classe mundial para particulares e empresas em Moçambique.
               </p>

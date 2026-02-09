@@ -19,7 +19,7 @@ const Index = () => {
         <div className="section-padding">
           <div className="container-wide">
             <CampaignBanner
-              image={premioImg}
+              image="/website.jpg"
               alt="Nedbank - Banco mais inovador de África pela Global Finance 2025"
             />
           </div>
