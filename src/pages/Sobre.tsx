@@ -5,6 +5,8 @@ import { Users, Building2, Globe, Award, Eye, Target, Heart, ArrowRight } from '
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/sections/PageHero';
 import { Button } from '@/components/ui/button';
+import { CampaignBanner } from '@/components/sections/CampaignBanner';
+import premioImg from '@/assets/campaigns/premio-global-finance.jpg';
 
 const stats = [
   { icon: Users, value: '50+', label: 'Anos de Experiência' },
@@ -37,6 +39,18 @@ export default function Sobre() {
         subtitle="Outra forma de ver o dinheiro"
         description="O Nedbank Moçambique faz parte do Nedbank Group, um dos maiores grupos financeiros de África, com uma presença consolidada em Moçambique."
       />
+
+      {/* Award Campaign */}
+      <section className="py-8 lg:py-12 bg-background">
+        <div className="section-padding">
+          <div className="container-wide">
+            <CampaignBanner
+              image={premioImg}
+              alt="Nedbank - Banco mais inovador de África pela Global Finance 2025"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Identity */}
       <section ref={ref} className="py-16 lg:py-24 bg-background">
@@ -75,7 +89,7 @@ export default function Sobre() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="space-y-6"
               >
-                {values.map((v, i) => (
+                {values.map((v) => (
                   <div key={v.title} className="p-6 bg-card rounded-2xl border border-border">
                     <div className="flex items-center gap-3 mb-3">
                       <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">

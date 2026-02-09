@@ -9,8 +9,8 @@ const footerLinks = {
       { label: 'Poupanças', href: '/particulares' },
       { label: 'Cartões', href: '/particulares' },
       { label: 'Crédito', href: '/particulares' },
-      { label: 'Serviços', href: '/digital' },
-      { label: 'Simuladores', href: '/particulares' },
+      { label: 'Leasing', href: '/leasing' },
+      { label: 'Digital Banking', href: '/digital' },
     ],
   },
   empresas: {

@@ -8,6 +8,9 @@ import {
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/sections/PageHero';
 import { Button } from '@/components/ui/button';
+import { CampaignBanner } from '@/components/sections/CampaignBanner';
+import contaBasicaImg from '@/assets/campaigns/conta-basica.jpg';
+import leasingAutoImg from '@/assets/campaigns/leasing-auto.jpg';
 
 const products = [
   {
@@ -39,6 +42,7 @@ const products = [
     title: 'Leasing',
     description: 'Leasing mobiliário e imobiliário com condições especiais para a aquisição dos seus bens.',
     features: ['Leasing Mobiliário', 'Leasing Imobiliário', 'Leasing Automóvel Especial'],
+    href: '/leasing',
   },
   {
     icon: Calculator,
@@ -51,12 +55,14 @@ const products = [
     title: 'Serviços Digitais',
     description: 'Nedbank Online e App para gerir as suas finanças a qualquer hora, em qualquer lugar, com total segurança.',
     features: ['Nedbank Online', 'App Nedbank', 'Nedbank Call Me', 'SMS Banking'],
+    href: '/digital',
   },
   {
     icon: Globe,
     title: 'Transferências Internacionais',
     description: 'Envie e receba dinheiro de e para o exterior com taxas cambiais competitivas.',
     features: ['Transferências SWIFT', 'Câmbio de Moeda', 'Western Union'],
+    href: '/cambios',
   },
 ];
 
@@ -72,32 +78,61 @@ export default function Particulares() {
         description="Contas, poupanças, cartões, crédito pessoal e habitação. Tudo o que precisa para gerir as suas finanças pessoais com facilidade e segurança."
       />
 
+      {/* Conta Básica Campaign */}
+      <section className="py-8 lg:py-12 bg-background">
+        <div className="section-padding">
+          <div className="container-wide">
+            <CampaignBanner
+              image={contaBasicaImg}
+              alt="Conta Básica ou Simplificada - Menos burocracias, mais tempo para o que realmente importa"
+            />
+          </div>
+        </div>
+      </section>
+
       <section ref={ref} className="py-16 lg:py-24 bg-background">
         <div className="section-padding">
           <div className="container-wide">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {products.map((product, index) => (
-                <motion.div
-                  key={product.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.5, delay: index * 0.08 }}
-                  className="group p-6 bg-card rounded-2xl border border-border hover:border-primary/30 hover:shadow-card-hover transition-all duration-500"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
-                    <product.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-foreground mb-2">{product.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4">{product.description}</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {product.features.map((f) => (
-                      <span key={f} className="px-2.5 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">
-                        {f}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
+              {products.map((product, index) => {
+                const cardContent = (
+                  <motion.div
+                    key={product.title}
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ duration: 0.5, delay: index * 0.08 }}
+                    className="group p-6 bg-card rounded-2xl border border-border hover:border-primary/30 hover:shadow-card-hover transition-all duration-500 h-full"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary transition-colors duration-300">
+                      <product.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">{product.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed mb-4">{product.description}</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {product.features.map((f) => (
+                        <span key={f} className="px-2.5 py-1 rounded-full bg-muted text-xs font-medium text-muted-foreground">
+                          {f}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                );
+
+                if (product.href) {
+                  return <Link key={product.title} to={product.href} className="block">{cardContent}</Link>;
+                }
+                return <div key={product.title}>{cardContent}</div>;
+              })}
+            </div>
+
+            {/* Leasing Campaign */}
+            <div className="mt-12">
+              <Link to="/leasing">
+                <CampaignBanner
+                  image={leasingAutoImg}
+                  alt="Leasing Automóvel e Equipamento - Explore o mundo sem medos"
+                />
+              </Link>
             </div>
 
             {/* CTA */}

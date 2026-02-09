@@ -4,6 +4,8 @@ import { Phone, Mail, MapPin, Clock, MessageCircle, Shield } from 'lucide-react'
 import { PageLayout } from '@/components/layout/PageLayout';
 import { PageHero } from '@/components/sections/PageHero';
 import { ContactForm } from '@/components/sections/ContactForm';
+import { CampaignBanner } from '@/components/sections/CampaignBanner';
+import contactoInfoImg from '@/assets/campaigns/contacto-info.jpg';
 
 const contactMethods = [
   {
@@ -72,6 +74,18 @@ export default function Contactos() {
         icon={Phone}
         description="A nossa equipa de apoio ao cliente está disponível para responder a todas as suas questões. Contacte-nos por telefone, email ou visite um dos nossos balcões."
       />
+
+      {/* Contact Campaign */}
+      <section className="py-8 lg:py-12 bg-background">
+        <div className="section-padding">
+          <div className="container-wide">
+            <CampaignBanner
+              image={contactoInfoImg}
+              alt="Para mais detalhes, informe-se no Nedbank Moçambique"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Contact Methods */}
       <section ref={ref} className="py-16 lg:py-24 bg-background">

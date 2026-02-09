@@ -27,9 +27,9 @@ const services = [
   },
   {
     icon: Building2,
-    title: 'Crédito',
-    description: 'Crédito pessoal, habitação e leasing com condições competitivas.',
-    href: '/particulares',
+    title: 'Crédito & Leasing',
+    description: 'Crédito pessoal, habitação e leasing automóvel com condições competitivas.',
+    href: '/leasing',
   },
   {
     icon: Calculator,
